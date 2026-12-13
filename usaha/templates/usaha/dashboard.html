@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load format_rupiah %}
+
+{% block content %}
+<section class="dashboard-hero reveal-on-scroll">
+  <div class="dashboard-hero-copy">
+    <span class="dashboard-eyebrow"><span class="live-dot"></span> PANEL KONTROL FUN GAME</span>
+    <h1>Dashboard {% if admin_mode %}Admin{% else %}Kasir{% endif %} <span class="hero-gamepad" aria-hidden="true">🎮</span></h1>
+    <p>Selamat datang kembali, <strong>{{ request.user.username }}</strong>! Siap membuat hari ini lebih produktif?</p>
+  </div>
+  <a class="btn dashboard-primary-btn" href="{% url 'tambah_transaksi' %}"><span aria-hidden="true">＋</span> Input Transaksi</a>
+  <span class="hero-orbit orbit-one" aria-hidden="true"></span>
+  <span class="hero-orbit orbit-two" aria-hidden="true"></span>
+</section>
+
+<section class="dashboard-stats" aria-label="Ringkasan usaha">
+  <article class="stat-card reveal-on-scroll" style="--card-order:0;--accent:#f07818">
+    <div class="stat-card-top"><span class="stat-icon" aria-hidden="true">🧾</span><span class="stat-trend">Total</span></div>
+    <p class="stat-label">Jumlah transaksi</p>
+    <div class="stat-value" data-count="{{ jumlah_transaksi|default:0 }}" data-number-format="integer">0</div>
+    <span class="stat-caption">Transaksi tercatat</span>
+  </article>
+  <article class="stat-card reveal-on-scroll" style="--card-order:1;--accent:#1769c2">
+    <div class="stat-card-top"><span class="stat-icon" aria-hidden="true">💰</span><span class="stat-trend">Akumulasi</span></div>
+    <p class="stat-label">Total pendapatan</p>
+    <div class="stat-value stat-currency" data-count="{{ total_masuk|default:0 }}" data-number-format="currency">Rp0</div>
+    <span class="stat-caption">Seluruh transaksi</span>
+  </article>
+  <article class="stat-card reveal-on-scroll" style="--card-order:2;--accent:#0e9b79">
+    <div class="stat-card-top"><span class="stat-icon" aria-hidden="true">📈</span><span class="stat-trend">Hari ini</span></div>
+    <p class="stat-label">Pendapatan hari ini</p>
+    <div class="stat-value stat-currency" data-count="{{ pendapatan_hari_ini|default:0 }}" data-number-format="currency">Rp0</div>
+    <span class="stat-caption">Pemasukan harian</span>
+  </article>
+  <article class="stat-card reveal-on-scroll" style="--card-order:3;--accent:#7654c8">
+    <div class="stat-card-top"><span class="stat-icon" aria-hidden="true">🗓️</span><span class="stat-trend">Bulan ini</span></div>
+    <p class="stat-label">Pendapatan bulan ini</p>
+    <div class="stat-value stat-currency" data-count="{{ pendapatan_bulan_ini|default:0 }}" data-number-format="currency">Rp0</div>
+    <span class="stat-caption">Pemasukan bulanan</span>
+  </article>
+  {% if admin_mode %}
+  <article class="stat-card stat-card-alert reveal-on-scroll" style="--card-order:4;--accent:#e04d4d">
+    <div class="stat-card-top"><span class="stat-icon" aria-hidden="true">📦</span><span class="stat-trend">Perhatian</span></div>
+    <p class="stat-label">Produk stok ≤ 5</p>
+    <div class="stat-value" data-count="{{ stok_menipis|default:0 }}" data-number-format="integer">0</div>
+    <span class="stat-caption">Perlu dicek kembali</span>
+  </article>
+  {% endif %}
+</section>
+
+<section class="dashboard-charts" aria-label="Grafik pendapatan">
+  <article class="chart-card reveal-on-scroll" style="--card-order:0">
+    <div class="chart-heading"><div><span class="chart-kicker">PERFORMA MINGGUAN</span><h2>Grafik Pendapatan Harian</h2><p>Ringkasan 7 hari terakhir</p></div><span class="chart-heading-icon" aria-hidden="true">📊</span></div>
+    <div class="chart-canvas-wrap"><canvas id="dailyChart" height="180" aria-label="Grafik pendapatan harian" role="img"></canvas></div>
+  </article>
+  <article class="chart-card reveal-on-scroll" style="--card-order:1">
+    <div class="chart-heading"><div><span class="chart-kicker">PERFORMA BULANAN</span><h2>Grafik Pendapatan Bulanan</h2><p>Ringkasan 6 bulan terakhir</p></div><span class="chart-heading-icon" aria-hidden="true">✨</span></div>
+    <div class="chart-canvas-wrap"><canvas id="monthlyChart" height="180" aria-label="Grafik pendapatan bulanan" role="img"></canvas></div>
+  </article>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+(() => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const money = value => 'Rp' + Number(value || 0).toLocaleString('id-ID');
+
+  // Reveal cards gently as they enter the viewport.
+  const revealItems = document.querySelectorAll('.reveal-on-scroll');
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach(item => item.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach(item => revealObserver.observe(item));
+  }
+
+  // Count-up effect for dashboard figures.
+  document.querySelectorAll('[data-count]').forEach(element => {
+    const target = Number(element.dataset.count || 0);
+    const isCurrency = element.dataset.numberFormat === 'currency';
+    const render = value => isCurrency ? money(value) : Math.round(value).toLocaleString('id-ID');
+    if (!Number.isFinite(target) || prefersReducedMotion) {
+      element.textContent = render(Number.isFinite(target) ? target : 0);
+      return;
+    }
+    const duration = 1100;
+    const startTime = performance.now();
+    const tick = now => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = render(target * eased);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
+  if (typeof Chart === 'undefined') return;
+  const dailyLabels = {{ daily_labels|safe }};
+  const dailyValues = {{ daily_values|safe }};
+  const monthlyLabels = {{ monthly_labels|safe }};
+  const monthlyValues = {{ monthly_values|safe }};
+  const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: prefersReducedMotion ? false : { duration: 1250, easing: 'easeOutQuart' },
+    interaction: { intersect: false, mode: 'index' },
+    plugins: {
+      legend: { display: false },
+      tooltip: { backgroundColor: '#102b50', padding: 12, displayColors: false, callbacks: { label: context => money(context.raw) } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: '#64748b' } },
+      y: { beginAtZero: true, grid: { color: '#e8eef6' }, ticks: { color: '#64748b', callback: value => money(value) } }
+    }
+  };
+
+  const dailyCanvas = document.getElementById('dailyChart');
+  if (dailyCanvas) {
+    new Chart(dailyCanvas, {
+      type: 'bar',
+      data: { labels: dailyLabels, datasets: [{ label: 'Pendapatan', data: dailyValues, backgroundColor: dailyValues.map((_, i) => i === dailyValues.length - 1 ? '#1769c2' : '#ffad62'), hoverBackgroundColor: '#f07818', borderRadius: 9, borderSkipped: false, maxBarThickness: 34 }] },
+      options: commonOptions
+    });
+  }
+
+  const monthlyCanvas = document.getElementById('monthlyChart');
+  if (monthlyCanvas) {
+    new Chart(monthlyCanvas, {
+      type: 'line',
+      data: { labels: monthlyLabels, datasets: [{ label: 'Pendapatan', data: monthlyValues, borderColor: '#1769c2', backgroundColor: context => {
+        const chart = context.chart;
+        const area = chart.chartArea;
+        if (!area) return 'rgba(23,105,194,.12)';
+        const gradient = chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+        gradient.addColorStop(0, 'rgba(23,105,194,.25)');
+        gradient.addColorStop(1, 'rgba(240,120,24,.015)');
+        return gradient;
+      }, fill: true, tension: .38, borderWidth: 3, pointRadius: 4, pointHoverRadius: 7, pointBackgroundColor: '#f07818', pointBorderColor: '#fff', pointBorderWidth: 2 }] },
+      options: commonOptions
+    });
+  }
+})();
+</script>
+{% endblock %}
