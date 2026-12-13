@@ -1,112 +1,257 @@
-/* FUN GAME: orange + blue theme */
-:root{--fg-orange:#ff8a1f;--fg-orange-deep:#e76512;--fg-blue:#1266c5;--fg-blue-deep:#0b3470;--fg-ink:#10233f;--fg-glass:rgba(255,255,255,.94)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Inter,Segoe UI,Arial,sans-serif!important;background:linear-gradient(135deg,#fff0df 0%,#e8f3ff 48%,#dceaff 100%)!important;color:var(--fg-ink)!important;min-height:100vh;position:relative;overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;z-index:0;width:360px;height:360px;border-radius:50%;filter:blur(3px);opacity:.24;pointer-events:none;animation:fg-float 14s ease-in-out infinite alternate}
-body:before{background:radial-gradient(circle,#ff941f 0%,#ff941f00 70%);top:-120px;left:-100px}
-body:after{background:radial-gradient(circle,#2586ee 0%,#2586ee00 70%);right:-130px;bottom:-140px;animation-delay:-6s}
-body>*{position:relative;z-index:1}
-@keyframes fg-float{from{transform:translate3d(0,0,0) scale(.9)}to{transform:translate3d(35px,28px,0) scale(1.18)}}
-header{background:linear-gradient(105deg,#0b3470,#1266c5 58%,#f07818)!important;box-shadow:0 8px 28px #0b34702b!important}
-header nav a{background:rgba(255,255,255,.13)!important;border:1px solid #ffffff55!important;backdrop-filter:blur(8px);transition:transform .2s,background .2s}
-header nav a:hover{background:#ff8a1f!important;transform:translateY(-2px)}
-.wrap{animation:fg-enter .55s ease both}
-@keyframes fg-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.card{background:var(--fg-glass)!important;border:1px solid #ffffff!important;box-shadow:0 12px 34px #124b8120!important;backdrop-filter:blur(12px);transition:transform .22s,box-shadow .22s}
-.grid>.card:hover{transform:translateY(-4px);box-shadow:0 17px 38px #124b812b!important}
-.stat{background:linear-gradient(100deg,#ed7118,#1266c5);background-clip:text;-webkit-background-clip:text;color:transparent!important}
-button,.btn{background:linear-gradient(105deg,#f07818,#ff9e32 48%,#1266c5)!important;box-shadow:0 6px 16px #1266c52b!important;transition:transform .2s,filter .2s!important}
-button:hover,.btn:hover{filter:saturate(1.2) brightness(1.04);transform:translateY(-2px)}
-input,select,.form-control{border-color:#b8d5f6!important;box-shadow:0 1px 3px #174b8010}
-input:focus,select:focus{outline:3px solid #ffb45e!important;border-color:#1266c5!important}
-thead th,th{color:#0b3470}
-td,th{border-color:#dbeafe!important}
-.total-box{background:linear-gradient(110deg,#fff0df,#e5f1ff)!important;border-color:#b8d5f6!important}
-/* Django admin */
-#header{background:linear-gradient(105deg,#0b3470,#1266c5 60%,#f07818)!important;color:#fff!important;box-shadow:0 7px 24px #0b34702b}
-#branding h1,#branding h1 a:link,#branding h1 a:visited,#user-tools,#user-tools a{color:#fff!important}
-#user-tools a:hover{color:#ffe0bd!important}
-#nav-sidebar{background:rgba(255,255,255,.75)!important;border-right:1px solid #cfe2fa!important;backdrop-filter:blur(10px)}
-.module,.dashboard .module,#content-main .module,#changelist-filter,#changelist-form .results{background:rgba(255,255,255,.94)!important;border:1px solid #d5e7fb!important;border-radius:13px!important;box-shadow:0 9px 25px #124b8115!important;overflow:hidden}
-.module h2,.module caption,.inline-group h2{background:linear-gradient(100deg,#0b3470,#1266c5 65%,#ed781c)!important;color:#fff!important}
-#content h1,#content h2,#content h3{color:#103d78}
-.button,.submit-row input,.object-tools a,.addlink,.changelink,a.button,input[type=submit],input[type=button]{background:linear-gradient(105deg,#ed781c,#ff9b2f 48%,#1266c5)!important;color:#fff!important;border:0!important;border-radius:8px!important;transition:transform .18s,filter .18s!important}
-.button:hover,.submit-row input:hover,.object-tools a:hover,a.button:hover,input[type=submit]:hover{filter:brightness(1.07);transform:translateY(-1px)}
-#content-related .module{border-radius:12px!important}
-#changelist table thead th{background:#e9f3ff!important}
-#changelist table tbody tr:hover{background:#fff3e6!important}
-.paginator a,.pagination a{color:#1266c5!important}
-input,select,textarea{border-radius:7px!important}
-.breadcrumbs{background:#e4f0ff!important;color:#123d70!important;border-radius:8px;padding:10px 14px}
-.breadcrumbs a{color:#0b5db5!important}
-.login #container{border:1px solid #d6e7fa!important;border-radius:18px!important;box-shadow:0 18px 50px #0b34702a!important;overflow:hidden}
-.login #header{padding:18px 16px}
-@media(max-width:767px){body:before,body:after{width:230px;height:230px}#content{padding:12px!important}.module{overflow-x:auto}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
-/* Dashboard motion and visual hierarchy */
-.dashboard-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:190px;padding:clamp(22px,4vw,38px);margin-bottom:18px;border-radius:22px;color:#fff;background:linear-gradient(115deg,#0b3470 0%,#1266c5 58%,#f07818 115%);box-shadow:0 18px 42px #0b34702b}
-.dashboard-hero-copy{position:relative;z-index:2}.dashboard-hero h1{color:#fff;margin:9px 0 8px;font-size:clamp(27px,4vw,39px);letter-spacing:-.7px}.dashboard-hero p{margin:0;color:#e8f3ff;font-size:14px;line-height:1.6}.dashboard-hero p strong{color:#fff}.dashboard-eyebrow,.chart-kicker{font-size:10px;font-weight:800;letter-spacing:1.55px}.dashboard-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#ffddb9}.live-dot{width:8px;height:8px;border-radius:50%;background:#7df0bd;box-shadow:0 0 0 0 #7df0bd88;animation:fg-live-pulse 1.8s infinite}.hero-gamepad{display:inline-block;transform-origin:55% 70%;animation:fg-gamepad-bob 3.4s ease-in-out infinite}.dashboard-primary-btn{position:relative;z-index:2;flex:0 0 auto;margin:0!important;background:linear-gradient(105deg,#f07818,#ff9e32)!important;box-shadow:0 8px 22px #071e3d4d!important}.hero-orbit{position:absolute;z-index:1;border:1px solid #ffffff25;border-radius:50%;pointer-events:none}.orbit-one{width:250px;height:250px;right:12%;top:-135px;animation:fg-orbit 18s linear infinite}.orbit-two{width:180px;height:180px;right:5%;bottom:-125px;border-style:dashed;animation:fg-orbit 24s linear infinite reverse}
-.dashboard-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:13px;margin-bottom:18px}.stat-card{--accent:#1769c2;position:relative;overflow:hidden;min-width:0;padding:18px;border:1px solid #ffffff;border-radius:17px;background:rgba(255,255,255,.94);box-shadow:0 10px 28px #124b8117;transition:transform .25s ease,box-shadow .25s ease}.stat-card:before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--accent);transform:scaleY(.35);transform-origin:top;transition:transform .3s ease}.stat-card:after{content:"";position:absolute;width:110px;height:110px;right:-55px;top:-58px;border-radius:50%;background:var(--accent);opacity:.055;transition:transform .35s ease}.stat-card:hover{transform:translateY(-6px);box-shadow:0 17px 35px #124b8127}.stat-card:hover:before{transform:scaleY(1)}.stat-card:hover:after{transform:scale(1.5)}.stat-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.stat-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--accent) 11%,white);font-size:20px;transition:transform .3s ease}.stat-card:hover .stat-icon{transform:rotate(-8deg) scale(1.1)}.stat-trend{padding:5px 9px;border-radius:30px;background:#f1f6fc;color:#52708f;font-size:10px;font-weight:700}.stat-label{margin:15px 0 5px;color:#64748b;font-size:12px;font-weight:650}.stat-value{color:var(--accent);font-size:clamp(22px,2.4vw,29px);font-weight:850;letter-spacing:-.8px;line-height:1.25;overflow-wrap:anywhere}.stat-caption{display:block;margin-top:7px;color:#94a3b8;font-size:10px}.stat-card-alert{--accent:#d94848!important}.dashboard-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.chart-card{min-width:0;padding:20px;border:1px solid #fff;border-radius:18px;background:rgba(255,255,255,.95);box-shadow:0 11px 30px #124b8117}.chart-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}.chart-heading h2{margin:5px 0 4px;color:#102f56;font-size:17px}.chart-heading p{margin:0;color:#8292a7;font-size:12px}.chart-kicker{color:#e47720}.chart-heading-icon{display:grid;place-items:center;width:39px;height:39px;flex:0 0 auto;border-radius:12px;background:#eef5ff;font-size:18px}.chart-canvas-wrap{position:relative;height:230px;width:100%}.reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--card-order,0) * 85ms)}.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
-@keyframes fg-live-pulse{0%{box-shadow:0 0 0 0 #7df0bd88}70%{box-shadow:0 0 0 8px #7df0bd00}100%{box-shadow:0 0 0 0 #7df0bd00}}
-@keyframes fg-gamepad-bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
-@keyframes fg-orbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@media(max-width:760px){.dashboard-hero{align-items:flex-start;flex-direction:column;min-height:0}.dashboard-primary-btn{width:100%}.dashboard-charts{grid-template-columns:1fr}.chart-canvas-wrap{height:220px}}
-@media(max-width:420px){.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{padding:13px}.stat-value{font-size:19px}.stat-icon{width:36px;height:36px}.stat-label{font-size:11px}.stat-caption{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;transition:none}.live-dot,.hero-gamepad,.hero-orbit{animation:none!important}.stat-card,.stat-card:before,.stat-card:after,.stat-icon{transition:none!important}}
+/* ==========================================
+   FUN GAME - MODERN GAMING PREMIUM
+   FINAL CSS
+   ========================================== */
 
+:root {
+    --fg-orange: #e99543;
+    --fg-orange-deep: #d97832;
+    --fg-blue: #356bd5;
+    --fg-blue-deep: #173d78;
+    --fg-ink: #172b4d;
+    --fg-glass: rgba(255,255,255,.96);
+}
 
-/* FUN GAME - Modern Gaming Premium */
+* {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   BODY & BACKGROUND
+   ========================================== */
 
 body {
-  background:
-    radial-gradient(ellipse at top left,
-      rgba(255,190,128,.18), transparent 35%),
-    radial-gradient(ellipse at top right,
-      rgba(110,163,255,.16), transparent 40%),
-    linear-gradient(145deg,#f7f9fd,#eef3fb,#f8f9fc) !important;
+    background:
+        radial-gradient(circle at top left, rgba(53,107,213,.10), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(233,149,67,.10), transparent 35%),
+        #f3f6fc !important;
+    color: var(--fg-ink);
+    font-family: Arial, sans-serif;
 }
 
-header {
-  background: linear-gradient(
-    112deg,
-    #10264b 0%,
-    #173d78 48%,
-    #285fba 100%
-  ) !important;
+/* ==========================================
+   HEADER
+   ========================================== */
+
+header,
+#header {
+    background: linear-gradient(120deg, #102b55, #285fba) !important;
+    color: #fff !important;
+    box-shadow: 0 5px 20px rgba(23,61,120,.18);
 }
 
-header nav a:hover {
-  background: linear-gradient(
-    115deg,#f2a04b,#ed8240
-  ) !important;
-}
+/* ==========================================
+   DASHBOARD HERO
+   ========================================== */
 
 .dashboard-hero {
-  background:
-    radial-gradient(ellipse at 88% 12%,
-      rgba(245,166,91,.28),transparent 34%),
-    linear-gradient(
-      112deg,#10264b 0%,#173d78 48%,#285fba 100%
-    ) !important;
-  box-shadow: 0 18px 42px rgba(20,45,89,.19);
+    background:
+        radial-gradient(circle at 90% 10%, rgba(233,149,67,.25), transparent 30%),
+        linear-gradient(120deg, #102b55, #285fba) !important;
+    color: #fff !important;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 10px 28px rgba(23,61,120,.18);
 }
 
-button, .btn {
-  background: linear-gradient(
-    115deg,#e97832,#f29a43 58%,#e9ad55
-  ) !important;
-  box-shadow: 0 7px 18px rgba(201,112,47,.20) !important;
+/* ==========================================
+   CARD
+   ========================================== */
+
+.card,
+.stat-card,
+.chart-card,
+.dashboard-card {
+    background: #fff !important;
+    border: 1px solid #e5ebf5 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 5px 18px rgba(23,43,77,.07) !important;
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 
-.stat-card, .chart-card {
-  background: rgba(255,255,255,.97) !important;
-  border: 1px solid #e1e9f5 !important;
-  box-shadow: 0 12px 30px rgba(30,58,100,.075);
-  border-radius: 18px;
+.card:hover,
+.stat-card:hover,
+.chart-card:hover,
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(23,43,77,.12) !important;
 }
 
-.chart-kicker {
-  color: #c87936 !important;
+/* ==========================================
+   INPUT TRANSAKSI
+   BIRU SOLID - TANPA GRADASI
+   ========================================== */
+
+input,
+select,
+textarea,
+.form-control {
+    background: #fff !important;
+    color: #173d78 !important;
+    border: 1.5px solid #356bd5 !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+    transition: .2s ease;
+}
+
+/* INPUT SAAT DIKLIK */
+
+input:focus,
+select:focus,
+textarea:focus,
+.form-control:focus {
+    background: #eef4ff !important;
+    color: #173d78 !important;
+    border: 2px solid #285fba !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(53,107,213,.15) !important;
+}
+
+/* PLACEHOLDER */
+
+input::placeholder,
+textarea::placeholder {
+    color: #91a7c8 !important;
+    opacity: 1;
+}
+
+/* LABEL INPUT */
+
+label {
+    color: #173d78;
+    font-weight: 600;
+}
+
+/* DROPDOWN */
+
+select option {
+    background: #fff;
+    color: #173d78;
+}
+
+/* ==========================================
+   BUTTON - ORANGE GOLD GRADIENT
+   ========================================== */
+
+button,
+.btn,
+input[type="submit"],
+input[type="button"],
+.button {
+    background: linear-gradient(135deg, #f3ad59, #d97832) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 9px !important;
+    padding: 9px 17px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(217,120,50,.20);
+    transition: .2s ease;
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.button:hover {
+    background: linear-gradient(135deg, #e99543, #c96627) !important;
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(217,120,50,.28);
+}
+
+/* BUTTON BIRU */
+
+.btn-primary,
+.button-blue {
+    background: linear-gradient(135deg, #356bd5, #173d78) !important;
+    color: #fff !important;
+}
+
+/* ==========================================
+   TABEL
+   ========================================== */
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background: #eaf1fc !important;
+    color: #173d78 !important;
+    font-weight: 700;
+}
+
+td {
+    color: #263b5c;
+    border-bottom: 1px solid #edf1f7;
+}
+
+/* ==========================================
+   LINK
+   ========================================== */
+
+a {
+    color: #285fba;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #e99543;
+}
+
+/* ==========================================
+   ANIMATION
+   ========================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-hero,
+.stat-card,
+.chart-card {
+    animation: fadeInUp .5s ease both;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+    .dashboard-hero {
+        padding: 18px;
+        border-radius: 13px;
+    }
+
+    .card,
+    .stat-card,
+    .chart-card {
+        border-radius: 12px !important;
+    }
+}
+
+/* ==========================================
+   REDUCE MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
